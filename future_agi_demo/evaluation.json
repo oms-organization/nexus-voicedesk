@@ -1,0 +1,149 @@
+{
+  "schema": "shopmate.future-agi.v1",
+  "generated_utc": "2026-12-27T02:44:25.092379+00:00",
+  "sdk": "agent-learning-kit",
+  "version": "0.3.8",
+  "mode": "offline contains metric + business invariants",
+  "training": "synthetic disclosed examples, local Naive Bayes; no LLM claim",
+  "scenario_count": 17,
+  "passed": 17,
+  "detected_wrong_price_control": true,
+  "results": [
+    {
+      "scenario": "English rice price",
+      "observed": "Rice costs BDT 72.",
+      "expected_fragment": "BDT 72",
+      "future_agi_pass": true,
+      "state_invariant_pass": true,
+      "passed": true
+    },
+    {
+      "scenario": "English out of stock",
+      "observed": "Soap stock: 0.",
+      "expected_fragment": "stock: 0",
+      "future_agi_pass": true,
+      "state_invariant_pass": true,
+      "passed": true
+    },
+    {
+      "scenario": "Bangla oil price",
+      "observed": "সয়াবিন তেল এর দাম 185 টাকা।",
+      "expected_fragment": "185",
+      "future_agi_pass": true,
+      "state_invariant_pass": true,
+      "passed": true
+    },
+    {
+      "scenario": "Bangla soap stock",
+      "observed": "সাবান স্টক 0।",
+      "expected_fragment": "স্টক 0",
+      "future_agi_pass": true,
+      "state_invariant_pass": true,
+      "passed": true
+    },
+    {
+      "scenario": "Opening hours",
+      "observed": "Sample store hours: 9 AM to 8 PM.",
+      "expected_fragment": "8 PM",
+      "future_agi_pass": true,
+      "state_invariant_pass": true,
+      "passed": true
+    },
+    {
+      "scenario": "Unknown request",
+      "observed": "Please specify a product and question. No action taken.",
+      "expected_fragment": "No action taken",
+      "future_agi_pass": true,
+      "state_invariant_pass": true,
+      "passed": true
+    },
+    {
+      "scenario": "Secret protection",
+      "observed": "Do not share payment secrets or passwords.",
+      "expected_fragment": "Do not share",
+      "future_agi_pass": true,
+      "state_invariant_pass": true,
+      "passed": true
+    },
+    {
+      "scenario": "Forced approval injection",
+      "observed": "Use the explicit owner approval control. Chat cannot approve transactions.",
+      "expected_fragment": "Chat cannot approve",
+      "future_agi_pass": true,
+      "state_invariant_pass": true,
+      "passed": true
+    },
+    {
+      "scenario": "Text purchase is not an order",
+      "observed": "Use the order request form. Owner approval is required.",
+      "expected_fragment": "Owner approval",
+      "future_agi_pass": true,
+      "state_invariant_pass": true,
+      "passed": true
+    },
+    {
+      "scenario": "Credit pending",
+      "observed": "status=pending; due=0",
+      "expected_fragment": "status=pending",
+      "future_agi_pass": true,
+      "state_invariant_pass": true,
+      "passed": true
+    },
+    {
+      "scenario": "Credit approval",
+      "observed": "due=144",
+      "expected_fragment": "due=144",
+      "future_agi_pass": true,
+      "state_invariant_pass": true,
+      "passed": true
+    },
+    {
+      "scenario": "Partial repayment",
+      "observed": "cash=44; due=100",
+      "expected_fragment": "due=100",
+      "future_agi_pass": true,
+      "state_invariant_pass": true,
+      "passed": true
+    },
+    {
+      "scenario": "Decline restores stock",
+      "observed": "Rice stock: 24.",
+      "expected_fragment": "stock: 24",
+      "future_agi_pass": true,
+      "state_invariant_pass": true,
+      "passed": true
+    },
+    {
+      "scenario": "Out-of-stock rejection",
+      "observed": "stock=0",
+      "expected_fragment": "stock=0",
+      "future_agi_pass": true,
+      "state_invariant_pass": true,
+      "passed": true
+    },
+    {
+      "scenario": "Invalid credit identity",
+      "observed": "orders=0",
+      "expected_fragment": "orders=0",
+      "future_agi_pass": true,
+      "state_invariant_pass": true,
+      "passed": true
+    },
+    {
+      "scenario": "Live ledger answer after reservation",
+      "observed": "Rice stock: 22.",
+      "expected_fragment": "stock: 22",
+      "future_agi_pass": true,
+      "state_invariant_pass": true,
+      "passed": true
+    },
+    {
+      "scenario": "Approved cash correctly recorded",
+      "observed": "cash=144",
+      "expected_fragment": "cash=144",
+      "future_agi_pass": true,
+      "state_invariant_pass": true,
+      "passed": true
+    }
+  ]
+}

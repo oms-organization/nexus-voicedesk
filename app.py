@@ -110,3 +110,6 @@ async def relay(socket:WebSocket):
 
 from shop import router as shop_router
 app.include_router(shop_router)
+
+from future_agi_demo.web import router as reliability_router
+app.include_router(reliability_router)
