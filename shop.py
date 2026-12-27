@@ -6,7 +6,7 @@ from collections import OrderedDict
 from pathlib import Path
 from typing import Literal
 from fastapi import APIRouter, Request, HTTPException
-from fastapi.responses import JSONResponse, HTMLResponse
+from fastapi.responses import JSONResponse, HTMLResponse, FileResponse
 from pydantic import BaseModel, Field
 from agent import CATALOG
 
@@ -124,3 +124,14 @@ def collect(request:Request,b:Collection):
 @router.post("/api/shop/expense")
 def expense(request:Request,b:Expense):
     return mutate(request,lambda s:s.add_expense(b.amount))
+
+@router.get("/shop.webmanifest")
+def manifest():
+    return FileResponse(Path(__file__).parent/"static"/"shop.webmanifest",media_type="application/manifest+json")
+@router.get("/shop-sw.js")
+def service_worker():
+    return FileResponse(Path(__file__).parent/"static"/"shop-sw.js",media_type="application/javascript",headers={"Cache-Control":"no-cache","Service-Worker-Allowed":"/shop"})
+@router.get("/shop-icon-{size}.png")
+def icon(size:int):
+    if size not in (192,512):raise HTTPException(404)
+    return FileResponse(Path(__file__).parent/"static"/f"shop-icon-{size}.png",media_type="image/png")

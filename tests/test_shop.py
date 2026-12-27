@@ -41,6 +41,11 @@ class ShopTests(unittest.TestCase):
   self.assertEqual(r.json()["state"]["due"]["DEMO-001"],144)
   self.assertEqual(b.get("/api/shop").json()["due"]["DEMO-001"],0)
   self.assertEqual(b.post("/api/shop/decision",json={"ref":ref,"approve":True}).status_code,400)
+ def test_install_assets(self):
+  c=TestClient(app)
+  self.assertEqual(c.get("/shop.webmanifest").json()["start_url"],"/shop")
+  self.assertEqual(c.get("/shop-sw.js").status_code,200)
+  self.assertEqual(c.get("/shop-icon-192.png").status_code,200)
  def test_negative_rejected(self):
   c=TestClient(app);c.get("/api/shop")
   self.assertEqual(c.post("/api/shop/order",json={"product":"rice","quantity":-1,"method":"cash"}).status_code,422)
