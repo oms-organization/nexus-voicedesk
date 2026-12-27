@@ -42,3 +42,6 @@ All catalog values are fictional. Call sessions are bounded to four minutes and 
 
 ## License
 MIT; copyright notices are in LICENSE.
+
+## Nexus ShopMate — merchant workspace
+Open /shop for a separate functional shop-counter and owner-dashboard demo. Sample stock, cash and credit requests, explicit approval or rejection, stock reservation/release, repayment, restocking, expenses, low-stock notices and a copyable email-report draft. Sessions are isolated in server memory, reset on expiry/restart, and limited to fictional customer IDs. No real store authentication, payments, credit contracts or mail delivery. Includes voluntary browser voice and camera preview, plus an explicit 20-second, audio-free local recording tool that never uploads images or identifies faces/voices. Real multi-store/staff roles, durable ledger, barcode integrations, accessible consent/retention controls, hardware/robot interface and delivery remain future phases. Telephone integration remains an independent VoiceDesk route.

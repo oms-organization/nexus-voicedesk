@@ -107,3 +107,6 @@ async def relay(socket:WebSocket):
     finally:
         try: await socket.close()
         except RuntimeError: pass
+
+from shop import router as shop_router
+app.include_router(shop_router)
