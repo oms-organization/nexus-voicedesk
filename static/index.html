@@ -4,7 +4,7 @@
 </style>
 <header><strong>NEXUS <span style="color:#147b83">VoiceDesk</span></strong><span class="badge">OMS IT · prototype</span></header>
 <main><section class="hero"><div><div class="eyebrow">BANGLA · ENGLISH · MERCHANT ASSISTANT</div><h1>Every shop deserves a voice.</h1><p>বাংলায় কথা বলুন। পণ্যের দাম, স্টক ও সহায়তার অনুরোধ এক জায়গায়। A voice-first receptionist for small businesses.</p></div><div class="orb" aria-hidden="true">🎙</div></section>
-<div class="grid"><section class="card"><h2>Try the conversation</h2><p class="muted">Interactive text-based simulation. Optional playback uses your browser, not Twilio.</p><div class="chat" id="chat" role="log" aria-live="polite"><div class="msg">স্বাগতম! আমি আপনার পরীক্ষামূলক দোকানের সহকারী। কী জানতে চান?</div></div>
+<div class="grid"><section class="card"><h2>Try the conversation</h2><p class="muted">Ask in Bangla or English. Microphone and playback are optional browser features, not a Twilio telephone call.</p><div class="chips"><button type="button" id="listen">🎙 Speak Bangla</button><button type="button" id="listenEn">🎙 Speak English</button><button type="button" id="stopVoice">■ Stop</button></div><p class="muted" id="micStatus" aria-live="polite">Microphone is off. Your browser may send audio to its speech-recognition provider when you use it. No microphone permission is requested automatically.</p><div class="chat" id="chat" role="log" aria-live="polite"><div class="msg">স্বাগতম! আমি আপনার পরীক্ষামূলক দোকানের সহকারী। কী জানতে চান?</div></div>
 <div class="chips"><button data-prompt="চালের দাম কত?">চালের দাম</button><button data-prompt="সাবান আছে?">স্টক</button><button data-prompt="দোকান কখন খোলা?">দোকানের সময়</button><button data-prompt="ম্যানেজারের সাহায্য চাই">Support</button><button data-prompt="হ্যাঁ">Confirm</button></div>
 <form id="form" class="form"><input id="input" maxlength="500" aria-label="Your question" placeholder="Ask in Bangla or English..." required><button id="send">Send</button></form><label><input type="checkbox" id="speak" style="width:auto"> Read replies aloud (if device has a suitable voice)</label><p class="muted">Latest action: <span id="intent">Ready</span></p></section>
 <aside class="card"><h2>Merchant desk</h2><p class="muted">Sample inventory, not a real store.</p><div class="row"><div>চাল / Rice<br><small>৳72</small></div><span class="status">24 in stock</span></div><div class="row"><div>সয়াবিন তেল / Oil<br><small>৳185</small></div><span class="status">8 in stock</span></div><div class="row"><div>সাবান / Soap<br><small>৳55</small></div><span style="color:#ac4c23;font-weight:bold">Out of stock</span></div><div class="row"><span>Demo requests created</span><strong id="count">0</strong></div><div class="note" id="relay">Twilio voice: not connected. This preview is not a real phone call.</div><p class="muted">No payment, outbound call, real order or personal details are collected in this demonstration.</p></aside></div></main><footer>Technology by OMS IT · Open-source hackathon prototype · No Twilio endorsement claimed</footer>
@@ -14,5 +14,20 @@ function add(text,mine){let z=document.createElement('div');z.className='msg'+(m
 async function send(message){if(busy||!message.trim())return;busy=true;el('send').disabled=true;add(message,true);try{let r=await fetch('/api/demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,pending})});if(!r.ok)throw Error();let d=await r.json();pending=d.pending;if(d.reference)el('count').textContent=++count;el('intent').textContent=d.intent.replaceAll('_',' ');add(d.reply,false);if(el('speak').checked&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(d.reply);u.lang=/[\u0980-\u09ff]/.test(d.reply)?'bn-BD':'en-US';speechSynthesis.cancel();speechSynthesis.speak(u)}}catch{add('Demo service unavailable. Please retry.',false)}finally{busy=false;el('send').disabled=false}}
 el('form').addEventListener('submit',e=>{e.preventDefault();let msg=el('input').value;el('input').value='';send(msg)});
 document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>send(b.dataset.prompt));
+let recognition=null;
+function startMic(lang){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){el('micStatus').textContent='Speech recognition is unavailable in this browser. Please use text input.';return}
+ if(recognition){el('micStatus').textContent='Microphone already listening. Stop first.';return}
+ recognition=new SR();recognition.lang=lang;recognition.continuous=false;recognition.interimResults=false;
+ recognition.onstart=()=>{el('micStatus').textContent='Listening… speak one question.'};
+ recognition.onresult=e=>{const message=e.results[0][0].transcript;el('input').value=message;el('micStatus').textContent='Speech transcribed. Review and press Send.';};
+ recognition.onerror=e=>{el('micStatus').textContent='Microphone or recognition unavailable ('+e.error+'). Use text input.'};
+ recognition.onend=()=>{recognition=null;};
+ try{recognition.start()}catch{recognition=null;el('micStatus').textContent='Could not start the microphone.'}
+}
+el('listen').onclick=()=>startMic('bn-BD');
+el('listenEn').onclick=()=>startMic('en-US');
+el('stopVoice').onclick=()=>{if(recognition){recognition.abort();recognition=null;}if(window.speechSynthesis)speechSynthesis.cancel();el('micStatus').textContent='Microphone and playback stopped.';};
 fetch('/healthz').then(r=>r.json()).then(d=>{if(d.relay_configured)el('relay').textContent='Relay configuration present; real telephone acceptance remains unverified.'}).catch(()=>{});
 </script></html>

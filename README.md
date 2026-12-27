@@ -3,7 +3,7 @@ A Bangla-first merchant receptionist prototype for the Twilio Voice AI Hackathon
 
 ## What works today
 * Browser demonstration with a fictional Bangladeshi shop catalog.
-* Bengali and English price/stock/hours questions, confirmation-based demo service requests and a privacy guard.
+* Optional browser microphone transcription (device/provider availability, explicit click, review before send) and playback; Bengali and English price/stock/hours questions, confirmation-based demo service requests and a privacy guard.
 * FastAPI Twilio Voice webhook that returns Conversation Relay TwiML, and a WebSocket endpoint that processes the documented setup and final prompt messages after signature validation.
 * Optional local-only model classifier for unknown voice intents, disabled by default; no paid external API.
 * MIT-licensed source; no secrets or third-party customer records.
@@ -18,7 +18,7 @@ python -m venv .venv
 pip install -r requirements.txt
 uvicorn app:app --host 127.0.0.1 --port 8000
 ```
-Open http://127.0.0.1:8000. Ask "চালের দাম কত?", "সাবান আছে?", "ম্যানেজারের সাহায্য চাই", then "হ্যাঁ". The reference identifies an in-memory simulation, not a real purchase or sent ticket. Browser audio depends on platform voices.
+Open http://127.0.0.1:8000. Ask "চালের দাম কত?", "সাবান আছে?", "ম্যানেজারের সাহায্য চাই", then "হ্যাঁ". The reference identifies an in-memory simulation, not a real purchase or sent ticket. Browser audio relies on browser/device support and may use the browser’s speech-recognition service. Microphone is opt-in, the transcript is reviewed before sending, and Stop cancels recognition/playback. This is distinct from Twilio telephone audio.
 
 ```sh
 python -m unittest discover -s tests -v
